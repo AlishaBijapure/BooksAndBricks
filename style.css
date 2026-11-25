@@ -562,39 +562,93 @@ canvas {
   text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.2);
 }
 
-/* MENU BUTTON */
-.menu-image-button {
+/* MENU BUTTON — premium glass pill */
+.menu-glass-button {
   position: relative;
-  display: inline-block;
-  cursor: pointer;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 1.8rem;
+  padding: 16px 38px;
+  border-radius: 999px;
+  text-decoration: none;
+  overflow: hidden;
+  isolation: isolate;
+  background: linear-gradient(135deg, rgba(255, 244, 230, 0.16), rgba(61, 35, 18, 0.28));
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border: 1px solid rgba(252, 231, 194, 0.35);
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.15);
+  transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1),
+              box-shadow 0.4s ease, border-color 0.4s ease, background 0.4s ease;
 }
 
-.menu-img {
-  width: 220px;
-  max-width: 90vw;
-  height: auto;
-  display: block;
-  
-  transition: transform 0.3s ease, filter 0.3s ease;
-}
-
-.menu-image-button:hover .menu-img {
-  transform: scale(1.05);
-  filter: brightness(1.1);
-}
-
-.menu-label {
+/* Soft sheen sweep */
+.menu-glass-button::before {
+  content: '';
   position: absolute;
-  top: 50%;
-  left: 57%;
-  transform: translate(-50%, -50%);
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(110deg, transparent, rgba(255, 244, 230, 0.35), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.8s ease;
+  z-index: -1;
+}
+
+.menu-glass-label {
   font-family: 'Playfair Display', serif;
-  font-size: 1.6rem;
-  color: #fee3adbe;
-  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
-  pointer-events: none;
+  font-size: 1.25rem;
+  font-weight: 500;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  background: linear-gradient(120deg, #fff4e6, #f0c89c);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.menu-glass-arrow {
+  color: #f5d6ac;
+  font-size: 1.2rem;
+  transition: transform 0.4s ease;
+}
+
+.menu-glass-button:hover {
+  transform: translateY(-3px);
+  border-color: rgba(252, 231, 194, 0.6);
+  background: linear-gradient(135deg, rgba(255, 244, 230, 0.22), rgba(61, 35, 18, 0.4));
+  box-shadow:
+    0 16px 40px rgba(0, 0, 0, 0.45),
+    0 0 24px rgba(245, 214, 172, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.menu-glass-button:hover::before {
+  left: 140%;
+}
+
+.menu-glass-button:hover .menu-glass-arrow {
+  transform: translateX(6px);
+}
+
+.menu-glass-button:active {
+  transform: translateY(-1px) scale(0.98);
+}
+
+@media (max-width: 768px) {
+  .menu-glass-button {
+    padding: 14px 30px;
+    margin-top: 1rem;
+  }
+  .menu-glass-label {
+    font-size: 1.05rem;
+    letter-spacing: 2px;
+  }
 }
 
 /* TEXT BOX */
