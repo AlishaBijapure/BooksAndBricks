@@ -1,108 +1,133 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
-  <link rel="icon" type="image/webp" href="images/LOGO.webp" />
-  <title>About Us – Books & Bricks</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/webp" href="images/LOGO.webp" />
+  <title>About Us – Books &amp; Bricks Café</title>
+  <meta name="description"
+    content="Discover the story, roots, and team behind Books & Bricks Café in Gogji Bagh, Srinagar." />
 
-  <!-- Fonts & Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Great+Vibes&family=Lora:ital,wght@1,500&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Lora:ital,wght@0,400;0,500;1,500&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap"
+    rel="stylesheet" />
 
-  <!-- Stylesheet -->
   <link rel="stylesheet" href="about.css" />
 </head>
 
 <body>
 
-<!-- Sidebar Toggle Button -->
-<div class="sidebar-toggle" id="sidebarToggle">
-  <span></span>
-  <span></span>
-  <span></span>
-</div>
+  <!-- Mobile Sidebar Toggle Button -->
+  <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle navigation">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
 
-<!-- Sidebar -->
-<div class="sidebar" id="sidebar">
-  <div class="logo">Books & Bricks</div>
-  <img src="images/LOGO.webp" alt="Cafe Logo" class="logo-img" />
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <a href="index.html" class="logo">Books &amp; Bricks</a>
+    <img src="images/LOGO.webp" alt="Books and Bricks Café Logo" class="logo-img" width="170" height="170" />
 
-  <nav>
-    <a href="index.html">Home</a>
-    <a href="#team">Crew</a>
-    <a href="Copy of BNB menu PDF_compressed.pdf" target="_blank">Menu</a>
-  </nav>
+    <nav aria-label="About Page Navigation">
+      <a href="index.html">Home</a>
+      <a href="#roots">Our Roots</a>
+      <a href="#team">Crew</a>
+      <a href="#reviews">Testimonials</a>
+      <a href="Copy of BNB menu PDF_compressed.pdf" target="_blank" rel="noopener">Menu</a>
+    </nav>
 
-  <div class="socials">
-    <a href="https://www.instagram.com/booksandbrickscafe?igsh=cXBlMnQxcnA5NXcz" target="_blank">
-      <i class="fab fa-instagram"></i>
-    </a>
-    <a href="tel:+911944012175">
-      <i class="fas fa-phone"></i>
-    </a>
-    <a href="mailto:booksandbrickscafe@gmail.com">
-      <i class="fas fa-envelope"></i>
-    </a>
-  </div>
-</div>
-
-
-  <!-- About Section -->
-  <section class="about-cafe-section">
-    <div class="about-heading">
-      <h2 class="hero-title">Where Time Slows and Stories Begin...</h2>
+    <div class="socials">
+      <a href="https://www.instagram.com/booksandbrickscafe?igsh=cXBlMnQxcnA5NXcz" target="_blank" rel="noopener"
+        aria-label="Instagram">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9">
+          <rect x="2" y="2" width="20" height="20" rx="5" />
+          <circle cx="12" cy="12" r="4.5" />
+          <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+        </svg>
+      </a>
+      <a href="tel:+911944012175" aria-label="Call Books and Bricks">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9">
+          <path
+            d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.33 1.78.63 2.62a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.46-1.2a2 2 0 0 1 2.11-.45c.84.3 1.72.51 2.62.63A2 2 0 0 1 22 16.92z" />
+        </svg>
+      </a>
+      <a href="mailto:booksandbrickscafe@gmail.com" aria-label="Email Books and Bricks">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9">
+          <rect x="2" y="4" width="20" height="16" rx="2" />
+          <path d="m22 7-10 6L2 7" />
+        </svg>
+      </a>
     </div>
+  </aside>
 
-    <div class="about-content">
-
-      <div class="about-block">
-        <div class="about-text">
-          <p>
-            <hr class="hrtag"><br>
-            Step inside and you’ll find yourself wrapped in a space that feels timeless — wooden shelves lined with books, brick walls that echo stories, and cozy corners that invite you to linger a little longer. Everything about Books & Bricks is designed to feel like a pause in the middle of a fast-moving world — a place where you can sip slowly, read freely, and reconnect.
-            <br><br><hr class="hrtag">
-          </p>
-        </div>
-        <div class="about-img">
-          <img src="images/pizza.webp" alt="Cafe Food 1" />
-        </div>
+  <main class="about-main-wrap">
+    <!-- About Section -->
+    <section class="about-cafe-section" id="roots">
+      <div class="about-heading">
+        <h1 class="hero-title">Where Time Slows and Stories Begin...</h1>
       </div>
 
-      <div class="about-block reverse">
-        <div class="about-text">
-          <h3>Our Roots</h3>
-          <p>
-            Born out of a love for literature, food, and old-school café culture, Books & Bricks blends the warmth of a vintage reading room with the soul of a classic American diner. Our menu is a tribute to comfort — with generous portions, familiar flavors, and thoughtful twists that keep you coming back.
-          </p>
+      <div class="about-content">
+
+        <div class="about-block">
+          <div class="about-text">
+            <hr class="hrtag" />
+            <p>
+              Step inside and you’ll find yourself wrapped in a space that feels timeless — wooden shelves lined with
+              books, brick walls that echo stories, and cozy corners that invite you to linger a little longer.
+              Everything about Books &amp; Bricks is designed to feel like a pause in the middle of a fast-moving world
+              — a place where you can sip slowly, read freely, and reconnect.
+            </p>
+            <hr class="hrtag" />
+          </div>
+          <div class="about-img">
+            <img src="images/pizza.webp" alt="Artisan wood-fired style pizza" loading="lazy" decoding="async" />
+          </div>
         </div>
-        <div class="about-img">
-          <img src="images/Fiery Chicken.webp" alt="Cafe Food 2" />
+
+        <div class="about-block reverse">
+          <div class="about-text">
+            <h3>Our Roots</h3>
+            <p>
+              Born out of a love for literature, food, and old-school café culture, Books &amp; Bricks blends the warmth
+              of a vintage reading room with the soul of a classic American diner. Our menu is a tribute to comfort —
+              with generous portions, familiar flavors, and thoughtful twists that keep you coming back.
+            </p>
+          </div>
+          <div class="about-img">
+            <img src="images/Fiery Chicken.webp" alt="Fiery Chicken signature dish" loading="lazy" decoding="async" />
+          </div>
         </div>
+
+        <div class="about-block">
+          <div class="about-text">
+            <h3>A Space That Belongs to You</h3>
+            <p>
+              We’re proud to have fostered a growing community that finds inspiration, connection, and even quiet
+              solitude here. From university students scribbling in notebooks to families sharing weekend breakfasts,
+              Books &amp; Bricks belongs to everyone who walks through our doors.
+            </p>
+            <p>
+              Whether you’re dropping in for your daily brew, diving into a book over pancakes, or celebrating small
+              joys with friends — our café is your space to feel at home.
+            </p>
+            <p class="closing-accent">
+              Come as you are. Leave a little fuller — in heart, in spirit, and in appetite.
+            </p>
+          </div>
+          <div class="about-img">
+            <img src="images/Peri Peri Chicken.webp" alt="Peri Peri Chicken platter" loading="lazy" decoding="async" />
+          </div>
+        </div>
+
       </div>
+    </section>
 
-      <div class="about-block">
-        <div class="about-text">
-          <h3>A Space That Belongs to You</h3>
-          <p>
-            We’re proud to have fostered a growing community that finds inspiration, connection, and even quiet solitude here. From university students scribbling in notebooks to families sharing weekend breakfasts, Books & Bricks belongs to everyone who walks through our doors.
-            <br><br>
-            Whether you’re dropping in for your daily brew, diving into a book over pancakes, or celebrating small joys with friends — our café is your space to feel at home.
-            <br><br>
-            Come as you are. Leave a little fuller — in heart, in spirit, and in appetite.
-          </p><br><br>
-        </div>
-        <div class="about-img">
-          <img src="images/Peri Peri Chicken.webp" alt="Cafe Food 3" />
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- Team Section -->
-  <div class="main-content">
+    <!-- Team Section -->
     <section class="team-light-section" id="team">
       <div class="team-bg"></div>
       <div class="team-overlay"></div>
@@ -110,12 +135,13 @@
       <div class="team-container">
         <div class="team-heading">
           <h2>The Team Behind the Magic</h2>
-          <p>Meet the hearts and minds crafting every cup, every plate, and every smile at Books & Bricks.</p>
+          <p>Meet the hearts and minds crafting every cup, every plate, and every smile at Books &amp; Bricks.</p>
         </div>
 
         <div class="team-block duo-block">
           <figure class="duo-image">
-            <img src="images/AnamAndDanish-web.jpg" alt="Anam Khan and Danish Bhat outside Books &amp; Bricks Café" loading="lazy">
+            <img src="images/AnamAndDanish-web.webp" alt="Anam Khan and Danish Bhat outside Books &amp; Bricks Café"
+              loading="lazy" decoding="async" />
             <figcaption>Anam &amp; Danish &mdash; at the doorstep of Books &amp; Bricks</figcaption>
           </figure>
 
@@ -125,7 +151,10 @@
             <div class="duo-person">
               <h3>Anam <span>Khan</span></h3>
               <p class="duo-role">Operations &amp; Hospitality</p>
-              <p>The heartbeat of daily operations, Anam makes sure everything at Books &amp; Bricks runs smoothly — from the first pour of coffee in the morning to the last table served at night. With a passion for people and a natural flair for hospitality, she thrives on meeting new faces and building lasting connections. You’ll often find her chatting with guests, making sure everyone feels right at home.</p>
+              <p>The heartbeat of daily operations, Anam makes sure everything at Books &amp; Bricks runs smoothly —
+                from the first pour of coffee in the morning to the last table served at night. With a passion for
+                people and a natural flair for hospitality, she thrives on meeting new faces and building lasting
+                connections. You’ll often find her chatting with guests, making sure everyone feels right at home.</p>
             </div>
 
             <div class="duo-divider" aria-hidden="true"><span>&#10022;</span></div>
@@ -133,116 +162,88 @@
             <div class="duo-person">
               <h3>Danish <span>Bhat</span></h3>
               <p class="duo-role">Founder &amp; Visionary</p>
-              <p>Danish’s journey with hospitality began far from Srinagar — in the bustling kitchens of London. He returned home with a vision to build something meaningful for his community. Books &amp; Bricks is a reflection of that dream — a space that bridges global experiences with local warmth.</p>
+              <p>Danish’s journey with hospitality began far from Srinagar — in the bustling kitchens of London. He
+                returned home with a vision to build something meaningful for his community. Books &amp; Bricks is a
+                reflection of that dream — a space that bridges global experiences with local warmth.</p>
             </div>
           </div>
         </div>
       </div>
     </section>
-  </div>
 
-  <!-- Testimonials -->
-  <section class="testimonials">
-    <h2>Testimonials</h2>
-    <br>
-    <div class="testimonial-slider">
-      <div class="testimonial active">
-        <img src="images/person1.png" alt="Siripuram Sai Bharadwaj" class="reviewer-img" />
-        <blockquote>Amazing food and service<br> Loved their lamb burger<br> Prices are a bit on higher side but worth it.</blockquote>
-        <p class="author">Siripuram Sai Bharadwaj</p>
+    <!-- Testimonials -->
+    <section class="testimonials" id="reviews">
+      <h2>What Our Guests Say</h2>
+      <div class="testimonial-slider">
+        <div class="testimonial active">
+          <img src="images/person1.webp" alt="Siripuram Sai Bharadwaj" class="reviewer-img" width="85" height="85" />
+          <blockquote>“Amazing food and service. Loved their lamb burger — prices are a bit on the higher side, but
+            worth every bite.”</blockquote>
+          <p class="author">Siripuram Sai Bharadwaj</p>
+        </div>
+
+        <div class="testimonial">
+          <img src="images/person2.webp" alt="Abhishek Menji" class="reviewer-img" width="85" height="85" />
+          <blockquote>“We tried 3–4 things — everything was too yummy, and the pizza stole the show. Would love to visit
+            again!”</blockquote>
+          <p class="author">Abhishek Menji</p>
+        </div>
+
+        <div class="testimonial">
+          <img src="images/person3.webp" alt="Nayan Yadav" class="reviewer-img" width="85" height="85" />
+          <blockquote>“Books and Bricks Café truly lives up to its name. Try the lamb burger — it’s definitely worth a
+            taste.”</blockquote>
+          <p class="author">Nayan Yadav</p>
+        </div>
       </div>
 
-      <div class="testimonial">
-        <img src="images/person2.png" alt="Abhishek Menji" class="reviewer-img" />
-        <blockquote>We tried 3–4 things — everything was too yummy, but pizza stole the show. <br> Would love to visit again!</blockquote>
-        <p class="author">Abhishek Menji</p>
+      <div class="slider-nav">
+        <button class="dot active" type="button" aria-label="Show review 1" data-idx="0"></button>
+        <button class="dot" type="button" aria-label="Show review 2" data-idx="1"></button>
+        <button class="dot" type="button" aria-label="Show review 3" data-idx="2"></button>
       </div>
+    </section>
+  </main>
 
-      <div class="testimonial">
-        <img src="images/person3.png" alt="Nayan Yadav" class="reviewer-img" />
-        <blockquote>Books and Bricks Café lives up to its name. <br> Try the lamb burger — it’s definitely worth a taste.</blockquote>
-        <p class="author">Nayan Yadav</p>
-      </div>
-    </div>
-
-    <div class="slider-nav">
-      <span class="dot active" onclick="showTestimonial(0)"></span>
-      <span class="dot" onclick="showTestimonial(1)"></span>
-      <span class="dot" onclick="showTestimonial(2)"></span>
-    </div>
-  </section>
-
-  <!-- Scripts -->
   <script>
-    const observer = new IntersectionObserver((entries) => {
+    // Reveal blocks smoothly
+    const revealObs = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('animate');
-        } else {
-          entry.target.classList.remove('animate');
-        }
+        if (entry.isIntersecting) entry.target.classList.add('animate');
       });
-    }, { threshold: 0.2 });
+    }, { threshold: 0.16 });
 
-    document.querySelectorAll('.about-block').forEach(block => observer.observe(block));
-  </script>
+    document.querySelectorAll('.about-block, .team-block, .hero-title').forEach(el => revealObs.observe(el));
 
-  <script>
-    const teamBlocks = document.querySelectorAll('.team-block');
-    const teamObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add(entry.target.classList.contains('reverse') ? 'animate-right' : 'animate-left');
-        } else {
-          entry.target.classList.remove('animate-left', 'animate-right');
-        }
-      });
-    }, { threshold: 0.2 });
-
-    teamBlocks.forEach(block => teamObserver.observe(block));
-  </script>
-
-  <script>
+    // Sidebar toggle
     const toggleBtn = document.getElementById('sidebarToggle');
     const sidebar = document.getElementById('sidebar');
-    toggleBtn.addEventListener('click', () => {
-      sidebar.classList.toggle('active');
+    toggleBtn?.addEventListener('click', () => sidebar.classList.toggle('active'));
+    sidebar?.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => sidebar.classList.remove('active'));
     });
-  </script>
 
-  <script>
-    const heading = document.querySelector('.hero-title');
-    function animateHeroTitle() {
-      const rect = heading.getBoundingClientRect();
-      if (rect.top <= window.innerHeight * 0.8 && rect.bottom >= 0) {
-        heading.classList.add('animate');
-      } else {
-        heading.classList.remove('animate');
-      }
-    }
-    window.addEventListener('scroll', animateHeroTitle);
-    window.addEventListener('load', animateHeroTitle);
-  </script>
-
-  <script>
+    // Testimonial slider
     let currentIndex = 0;
+    const testimonials = document.querySelectorAll('.testimonial');
+    const dots = document.querySelectorAll('.dot');
+
     function showTestimonial(index) {
-      const testimonials = document.querySelectorAll('.testimonial');
-      const dots = document.querySelectorAll('.dot');
       testimonials.forEach((t, i) => {
-        t.classList.remove('active');
-        dots[i].classList.remove('active');
+        t.classList.toggle('active', i === index);
+        dots[i].classList.toggle('active', i === index);
       });
-      testimonials[index].classList.add('active');
-      dots[index].classList.add('active');
       currentIndex = index;
     }
 
-    setInterval(() => {
-      const total = document.querySelectorAll('.testimonial').length;
-      showTestimonial((currentIndex + 1) % total);
-    }, 5000);
-  </script>
+    dots.forEach(dot => {
+      dot.addEventListener('click', () => showTestimonial(Number(dot.dataset.idx)));
+    });
 
+    setInterval(() => {
+      showTestimonial((currentIndex + 1) % testimonials.length);
+    }, 5200);
+  </script>
 </body>
+
 </html>

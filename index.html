@@ -3,21 +3,25 @@
 
 <head>
   <meta charset="UTF-8" />
-  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
   <!-- Core SEO Meta Tags -->
-  <meta name="description" content="Welcome to Books and Bricks Café in Srinagar. Explore a rustic haven serving classic comfort food, rich coffee, and endless stories." />
+  <title>Books and Bricks Café</title>
+  <meta name="description"
+    content="Welcome to Books and Bricks Café in Srinagar. Explore a rustic haven serving classic comfort food, rich coffee, and endless stories." />
   <meta name="keywords" content="books and bricks, cafe srinagar, coffee shop kashmir, bookstore, diner, food" />
-  
+
   <!-- Open Graph / Social Data -->
   <meta property="og:title" content="Books and Bricks Café" />
-  <meta property="og:description" content="A warmly elegant café blending classic diners with local coffee house culture in Srinagar." />
+  <meta property="og:description"
+    content="A warmly elegant café blending classic diners with local coffee house culture in Srinagar." />
   <meta property="og:image" content="https://booksandbricks.in/images/LOGO.webp" />
   <meta property="og:url" content="https://booksandbricks.in/" />
   <meta property="og:type" content="website" />
   <link rel="icon" type="image/webp" href="images/LOGO.webp" />
   <link rel="apple-touch-icon" href="images/LOGO.webp" />
 
-  <!-- Google SEO Schema to force logo in Search Results -->
+  <!-- Google SEO Schema -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -36,47 +40,32 @@
   }
   </script>
 
-  <title>Books and Bricks Café</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Preload Instant First Frame of Hero Scroll Video -->
+  <link rel="preload" href="frames/d/f_000.webp?v=5" as="image" type="image/webp" media="(min-width: 768px)" />
+  <link rel="preload" href="frames/m/f_000.webp?v=5" as="image" type="image/webp" media="(max-width: 767px)" />
 
-  <!-- Preload heavy 3D assets for instant loading -->
-  <link rel="preload" href="node-draco.glb" as="fetch" crossorigin="anonymous">
-
-  <!-- Fonts -->
+  <!-- Google Fonts (Non-blocking preconnect + display=swap) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Lora:ital,wght@1,500&family=Cinzel+Decorative:wght@700&family=Libre+Baskerville&family=Great+Vibes&display=swap"
-    rel="stylesheet">
-
-  <!-- Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
-    integrity="sha512-..." crossorigin="anonymous" referrerpolicy="no-referrer" />
+    href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Lora:ital,wght@0,400;0,500;1,500&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500&display=swap"
+    rel="stylesheet" />
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="style.css" />
-
-  <!-- Scripts -->
-
-  <!-- ES Module Shims & Import Map -->
-  <script async src="https://unpkg.com/es-module-shims@1.6.3/dist/es-module-shims.js"></script>
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "https://unpkg.com/three@0.163.0/build/three.module.js",
-        "three/addons/": "https://unpkg.com/three@0.163.0/examples/jsm/"
-      }
-    }
-  </script>
+  <link rel="stylesheet" href="style.css?v=31" />
 </head>
 
 <body>
   <!-- ================================================ Header ========================================================== -->
   <header id="main-header">
     <div class="header-content">
-      <div class="logo">Books & Bricks</div>
+      <a href="#hero" class="logo" aria-label="Books and Bricks Home">
+        <span>Books &amp; Bricks</span>
+      </a>
 
-      <nav class="nav-menu">
+      <nav class="nav-menu" aria-label="Primary Navigation">
         <a href="#hero">Home</a>
-        <a href="Copy of BNB menu PDF_compressed.pdf" target="_blank">Menu</a>
+        <a href="Copy of BNB menu PDF_compressed.pdf" target="_blank" rel="noopener">Menu</a>
         <div class="dropdown">
           <a href="#more" class="dropdown-toggle">Essence</a>
           <div class="dropdown-menu">
@@ -90,58 +79,90 @@
         <a href="#contact">Contact</a>
       </nav>
 
+      <!-- Subtle Brew Scroll Progress Pill -->
+      <div class="brew-progress-pill" aria-hidden="true" title="Scroll Pour Progress">
+        <span class="brew-cup-dot"></span>
+        <div class="brew-track">
+          <div class="brew-fill" id="brew-fill"></div>
+        </div>
+      </div>
+
       <!-- Mobile Menu Toggle -->
-      <div class="menu-toggle" id="menu-toggle">&#9776;</div>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
     </div>
 
     <!-- Mobile Menu Links -->
     <div class="mobile-menu" id="mobile-menu">
       <a href="#hero">Home</a>
-      <a href="Copy of BNB menu PDF_compressed.pdf" target="_blank">Menu</a>
-      <a href="#more">Essence</a>
+      <a href="Copy of BNB menu PDF_compressed.pdf" target="_blank" rel="noopener">Menu</a>
+      <a href="#our-story">Our Story</a>
+      <a href="#philosophy-section">Inspiration</a>
       <a href="about.html">About</a>
       <a href="#media">Media</a>
       <a href="#contact">Contact</a>
     </div>
   </header>
-  <!-- =================================================== Main Page ================================================= -->
-  <section id="hero">
-    <div id="canvas-wrapper"></div>
-    <div id="hero-overlay">
-      <h1 class="hero-title">Books & Bricks</h1>
-      <p class="hero-subtitle" style="margin-top: 0px;">Where stories brew with Coffee...</p>
+
+  <!-- =========================================== Scroll-Controlled Hero Stage ========================================= -->
+  <section id="hero" class="hero-scroll-track">
+    <div class="hero-sticky" id="hero-sticky">
+      <!-- Full-scene scroll-scrubbed cafe pour video (z-index 1) -->
+      <div id="canvas-wrapper">
+        <canvas id="hero-cup-canvas" role="img" aria-label="Books and Bricks coffee cup pouring espresso into a rippling pool as you scroll"></canvas>
+      </div>
+
+      <!-- Subtle warm golden sheen & contrast vignette (z-index 2) -->
+      <div class="hero-warm-vignette" aria-hidden="true"></div>
+
+      <!-- Ambient floating golden cafe bokeh (z-index 3) -->
+      <canvas id="hero-atmosphere-canvas" aria-hidden="true"></canvas>
+
+      <!-- Hero Title & Tagline (z-index 4: stays permanently visible while coffee flows behind it!) -->
+      <div id="hero-overlay">
+        <span class="hero-eyebrow">Est. 2015 &bull; Gogji Bagh, Srinagar</span>
+        <h1 class="hero-title">Books &amp; Bricks</h1>
+        <p class="hero-subtitle">Where stories brew with Coffee...</p>
+      </div>
+
+      <!-- Scroll-to-Pour Cue -->
+      <div class="scroll-pour-cue" id="scroll-instruction">
+        <span class="cue-label">Scroll to Pour</span>
+        <span class="cue-drop-track"><span class="cue-drop"></span></span>
+      </div>
     </div>
-    <div id="progress-container">Loading model...</div>
   </section>
 
-  <script type="module" src="main.js"></script>
+  <!-- ===================================================== Welcome Section ============================================ -->
+  <section id="welcome" class="welcome-section">
+    <div class="section-bg welcome-bg"></div>
+    <div class="welcome-vignette"></div>
 
-  <!-- ===================================================== Welcome Section============================================= -->
-  <section id="welcome" class="position-relative text-light">
-    <!-- Background Image -->
-    <div class="welcome-bg"></div>
-
-    <!-- Main Content -->
     <div class="container-fluid">
       <div class="row-content">
 
         <!-- Menu Column -->
-        <div class="col-md-6 menu-col flex-column-center">
+        <div class="col-md-6 menu-col flex-column-center reveal-up">
           <div class="headline">
+            <span class="section-kicker">Classic Diner &amp; Literary Haven</span>
             <h2>Srinagar’s Most Loved Café-Diner</h2>
           </div>
-          <a href="Copy of BNB menu PDF_compressed.pdf" target="_blank" class="menu-glass-button" aria-label="View our menu">
+          <a href="Copy of BNB menu PDF_compressed.pdf" target="_blank" rel="noopener" class="menu-glass-button"
+            aria-label="View our menu">
             <span class="menu-glass-label">View Our Menu</span>
             <span class="menu-glass-arrow" aria-hidden="true">&rarr;</span>
           </a>
         </div>
 
         <!-- Description Column -->
-        <div class="col-md-6 text-col flex-column-center">
+        <div class="col-md-6 text-col flex-column-center reveal-up">
           <div class="text-box">
-            <div class="scrollable-text pe-3">
+            <div class="scrollable-text">
               <p>
-                Nestled in the heart of Srinagar, Books & Bricks Café is more than just a café — it’s an experience.
+                Nestled in the heart of Srinagar, Books &amp; Bricks Café is more than just a café — it’s an experience.
                 A warm, rustic haven for book lovers, coffee seekers, and curious wanderers, our space invites you to
                 slow down and savor the good things in life.
               </p>
@@ -149,372 +170,335 @@
                 Whether you're here for a hearty American-style brunch, a quiet reading nook, or vibrant conversations
                 over coffee, you’ll find your place with us.
               </p>
-              <p id="colour2">
+              <p class="welcome-closing">
                 Good food. Great books. Even better memories...
               </p>
             </div>
-            <div class="scroll-hint-inside">&#8595;</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================== 4-Chapter Culinary Scroll Journey ========================================= -->
+  <div id="more" class="culinary-journey">
+
+    <!-- Sticky Pinned Pancake -> Toppings -> Plate -> Books & Bricks Cup Stage -->
+    <div class="pancake-sticky-layer" aria-hidden="true">
+      <div class="pancake-sticky-viewport">
+        <canvas id="pancake-canvas"></canvas>
+        <div class="chapter-rail" id="chapter-rail">
+          <button type="button" class="chapter-dot" data-ch="1" aria-label="Chapter 1: Home"><span></span></button>
+          <button type="button" class="chapter-dot" data-ch="2" aria-label="Chapter 2: Comfort and Culture"><span></span></button>
+          <button type="button" class="chapter-dot" data-ch="3" aria-label="Chapter 3: Our Philosophy"><span></span></button>
+          <button type="button" class="chapter-dot" data-ch="4" aria-label="Chapter 4: Let us Share a Cup"><span></span></button>
+        </div>
+        <div class="chapter-scroll-cue" id="chapter-scroll-cue">
+          <div class="chapter-lock-bar"><div class="chapter-lock-fill" id="chapter-lock-fill"></div></div>
+          <span class="chapter-cue-text" id="chapter-cue-text">Scroll to Continue</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chapter I: Pinned Scroll Track — Plain Pancake Drops & Bounces to Center-Left (Text on Right) -->
+    <section id="our-story" class="story-section story-scroll-track story-track-drop reverse">
+      <div class="story-sticky">
+        <div class="story-bg" aria-hidden="true"></div>
+        <div class="coffee-stain stain-one" aria-hidden="true"></div>
+
+        <div class="story-container">
+          <div class="story-text reveal-left">
+            <span class="story-chapter">Chapter I &bull; Since 2015</span>
+            <p class="story-lead">Established in 2015, Books &amp; Bricks Café was born from a simple idea —</p>
+            <h2>To create a space that feels like <span>HOME</span></h2>
+            <p>
+              A place where stories are shared over steaming mugs and hearty meals. What began as a quiet corner café has
+              now become one of Srinagar’s most iconic destinations — a cultural hub for artists,
+              students, tourists, and thinkers alike.
+            </p>
+          </div>
+          <div class="story-stage-spacer" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter II: Pinned Scroll Track — Plain Pancake Glides to Center-Right, Then Toppings & Drizzle Pour -->
+    <section id="story2" class="story-section story-scroll-track story-track-drizzle">
+      <div class="story-sticky">
+        <div class="story-bg" aria-hidden="true"></div>
+        <div class="coffee-stain stain-two" aria-hidden="true"></div>
+
+        <div class="story-container">
+          <div class="story-text reveal-right">
+            <span class="story-chapter">Chapter II &bull; Gogjibagh</span>
+            <h2 id="story2heading">Where <span>Comfort</span> Meets <span>Culture</span></h2>
+            <p>
+              Tucked away in the heart of Gogjibagh, Srinagar,
+              <strong>Books &amp; Bricks Café</strong> is a warm and welcoming hideaway where
+              rustic charm meets soulful conversation.
+            </p>
+            <p>
+              Since opening our doors in 2015, we’ve grown into more than just
+              a café — we’ve become a gathering place for thinkers, artists, students, travelers, and old friends.
+            </p>
+            <a href="about.html" class="read-more-link">Read More About Our Roots &amp; Crew &rarr;</a>
+          </div>
+          <div class="story-stage-spacer" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+  <!-- ========================================== Our Philosophy Section ================================================ -->
+  <section id="philosophy-section" class="philosophy-section philosophy-scroll-track">
+    <div class="philosophy-sticky">
+
+      <!-- LEFT SIDE -->
+      <div class="philosophy-left">
+        <div class="left-overlay">
+          <div class="philosophy-text reveal-up">
+            <span class="section-kicker">Slow Living</span>
+            <h2>Our Philosophy</h2>
+            <p>We believe in slow living, real conversations, and comfort food that feeds the soul.</p>
+            <p>Our menu is inspired by classic American diner fare, reinvented with seasonal twists and local ingredients.
+            </p>
+            <p>Each dish is prepared with care, because we know that good food brings people together.</p>
           </div>
         </div>
       </div>
+
+      <!-- RIGHT SIDE (Plain Chocolate Brown Showcase Stage) -->
+      <div class="philosophy-right" aria-hidden="true"></div>
+
     </div>
   </section>
 
-  <!-- ============================================ About Us Section ==================================================== -->
-  <section id="more">
+  <!-- ========================================== Visit Us ("Let's Share a Cup.") =================================== -->
+  <section id="visit-us" class="visit-section visit-scroll-track">
+    <div class="visit-sticky">
+      <div class="section-bg visit-bg" aria-hidden="true"></div>
+      <div class="visit-stage-glow" aria-hidden="true"></div>
 
-    <!-- Section 1 -->
-    <section id="our-story" class="story-section">
-      <div class="story-bg"></div>
-      <div class="story-container">
-        <div class="story-text">
-          <br><br>
-          <p>Established in 2015, Books & Bricks Café was born from a simple idea —</p>
-          <h2>To create a space that feels like <span>HOME</span></h2>
-          <p>
-            A place where stories are shared over steaming mugs and hearty meals. What began as a quiet corner café has
-            now become one of Srinagar’s most iconic destinations — a cultural hub for artists,
-            students, tourists, and thinkers alike.
-          </p>
-        </div>
-        <div class="story-image">
-          <img src="images/cup-on-book.webp" alt="Coffee and Books" loading="lazy">
-        </div>
-      </div>
-    </section>
+      <div class="visit-inner">
+        <div class="visit-layout">
+          <div class="visit-editorial">
+            <span class="section-kicker visit-kicker reveal-up">Chapter IV &bull; Gogji Bagh, Srinagar</span>
+            <h2 class="visit-heading reveal-up">
+              Let's Share a <span>Cup.</span>
+              <span class="heading-rule left"></span>
+            </h2>
 
-    <!-- Section 2 -->
-    <section id="story2" class="story-section reverse">
-      <div class="story-bg"></div>
-      <div class="story-container">
-        <div class="story-text">
-          <h2 id="story2heading">Where <span>Comfort</span> Meets <span>Culture</span></h2>
-          <p>
-            Tucked away in the heart of Gogjibagh, Srinagar,
-            <strong>Books & Bricks Café</strong> is a warm and welcoming hideaway where
-            rustic charm meets soulful conversation.
-          </p>
-          <p>
-            Since opening our doors in 2015, we’ve grown into more than just
-            a café — we’ve become a gathering place for thinkers, artists, students, travelers, and old friends.
-          </p>
-          <a href="about.html" class="read-more-link">Read More →</a>
-        </div>
-        <div class="story-image">
-          <img src="images/pizzaa.webp" alt="pizza" loading="lazy">
-        </div>
-      </div>
-    </section>
+            <div class="visit-textbox reveal-left">
+              <p>
+                Whether you're dropping by for your morning brew, bringing your laptop for a cozy workday,
+                or just looking for a peaceful escape with a good book —
+                <strong>Books &amp; Bricks</strong> welcomes you with open arms.
+              </p>
+            </div>
 
-  </section>
+            <div class="visit-quotes">
+              <p class="visit-quote-top reveal-up">Come for the coffee,</p>
+              <p class="visit-quote-bottom typewriter" id="type-soul" aria-label="Stay for the Soul..."></p>
+            </div>
+          </div>
 
-  <!-- ========================================== Our Philosophy Section ================================================== -->
-  <section id="philosophy-section" class="philosophy-section">
-
-    <!-- LEFT SIDE -->
-    <div class="philosophy-left">
-      <div class="left-overlay">
-        <div class="philosophy-text">
-          <h2>Our Philosophy</h2>
-          <p>We believe in slow living, real conversations, and comfort food that feeds the soul.</p>
-          <p>Our menu is inspired by classic American diner fare, reinvented with seasonal twists and local ingredients.
-          </p>
-          <p>Each dish is prepared with care, because we know that good food brings people together.</p>
+          <div class="visit-stage-spacer" aria-hidden="true"></div>
         </div>
       </div>
     </div>
-
-    <!-- RIGHT SIDE -->
-    <div class="philosophy-right">
-      <div class="right-overlay">
-        <div class="right-text-box">
-          <h2>Breathe. Sip. Read.</h2>
-          <p>
-            At Books & Bricks, you’re not just a customer — you’re part of a growing community that
-            celebrates authenticity, creativity, and connection.
-          </p>
-        </div>
-      </div>
-    </div>
-
   </section>
 
-  <!-- ========================================== Visit Us ================================================== -->
-  <section id="visit-us" class="visit-section">
-    <div class="visit-bg"></div>
+  </div><!-- /#more.culinary-journey -->
 
-    <!-- Large Heading -->
-    <h2 class="visit-heading">
-      Let's Share a Cup.
-      <hr>
-    </h2>
-
-    <!-- Text Box -->
-    <div class="visit-textbox">
-      <p>
-        Whether you're dropping by for your morning brew, bringing your laptop for a cozy workday,
-        or just looking for a peaceful escape with a good book —
-        <strong>Books & Bricks</strong> welcomes you with open arms.
-      </p>
-    </div>
-
-    <!-- Typing Quotes -->
-    <p class="visit-quote-top">Come for the coffee,</p>
-    <p class="visit-quote-bottom typewriter" id="type-soul"></p>
-  </section>
-
-  <!-- ================================================ Media ====================================================== -->
+  <!-- ================================================ Media =========================================================== -->
   <section class="media-section" id="media">
-    <div class="media-bg"></div>
+    <div class="section-bg media-bg"></div>
 
-    <!-- Food Carousel -->
-    <h2 class="carousel-title">Our Food</h2>
+    <div class="media-header reveal-up">
+      <span class="section-kicker">Fresh From Our Kitchen &amp; Bar</span>
+      <h2 class="carousel-title">Our Food</h2>
+    </div>
+
     <div class="carousel-wrapper">
-      <span class="scroll-hint left">&#8592;</span>
+      <button class="scroll-hint left" type="button" aria-label="Scroll food left">&#8592;</button>
       <div class="carousel-container" id="food-carousel">
         <div class="carousel-track">
-          <img src="images/media/Nachos Veg.jpg" alt="Dish 1" loading="lazy" />
-          <img src="images/media/Tower Burger.jpg" alt="Dish 2" loading="lazy" />
-          <img src="images/media/Fish n Chips.jpg" alt="Dish 3" loading="lazy" />
-          <img src="images/media/Fiery Chicken.jpg" alt="Dish 4" loading="lazy" />
-          <img src="images/media/Hummus Tahini.jpg" alt="Dish 5" loading="lazy" />
-          <img src="images/media/Marinara Non-Veg.jpg" alt="Dish 6" loading="lazy" />
-          <img src="images/media/Cheesy Wedges.jpg" alt="Dish 7" loading="lazy" />
+          <figure class="media-card">
+            <img src="images/media/Nachos Veg.webp" alt="Loaded Veg Nachos" loading="lazy" decoding="async" />
+            <figcaption>Loaded Nachos</figcaption>
+          </figure>
+          <figure class="media-card">
+            <img src="images/media/Tower Burger.webp" alt="Signature Tower Burger" loading="lazy" decoding="async" />
+            <figcaption>Tower Burger</figcaption>
+          </figure>
+          <figure class="media-card">
+            <img src="images/media/Fish n Chips.webp" alt="Classic Fish n Chips" loading="lazy" decoding="async" />
+            <figcaption>Fish &amp; Chips</figcaption>
+          </figure>
+          <figure class="media-card">
+            <img src="images/media/Fiery Chicken.webp" alt="Fiery Chicken" loading="lazy" decoding="async" />
+            <figcaption>Fiery Chicken</figcaption>
+          </figure>
+          <figure class="media-card">
+            <img src="images/media/Hummus Tahini.webp" alt="Hummus Tahini Platter" loading="lazy" decoding="async" />
+            <figcaption>Hummus &amp; Tahini</figcaption>
+          </figure>
+          <figure class="media-card">
+            <img src="images/media/Marinara Non-Veg.webp" alt="Marinara Pasta" loading="lazy" decoding="async" />
+            <figcaption>Marinara Pasta</figcaption>
+          </figure>
+          <figure class="media-card">
+            <img src="images/media/Cheesy Wedges.webp" alt="Cheesy Potato Wedges" loading="lazy" decoding="async" />
+            <figcaption>Cheesy Wedges</figcaption>
+          </figure>
         </div>
       </div>
-      <span class="scroll-hint right">&#8594;</span>
+      <button class="scroll-hint right" type="button" aria-label="Scroll food right">&#8594;</button>
     </div>
 
     <!-- Drinks Carousel -->
-    <h2 class="carousel-title">Our Drinks & Desserts</h2>
+    <div class="media-header reveal-up">
+      <h2 class="carousel-title">Our Drinks &amp; Desserts</h2>
+    </div>
+
     <div class="carousel-wrapper">
-      <span class="scroll-hint left">&#8592;</span>
+      <button class="scroll-hint left" type="button" aria-label="Scroll drinks left">&#8592;</button>
       <div class="carousel-container" id="drinks-carousel">
         <div class="carousel-track">
-          <img src="images/media/Strawberry Mojito.jpg" alt="Drink 1" loading="lazy" />
-          <img src="images/media/Walnut Brownie.jpg" alt="Drink 2" loading="lazy" />
-          <img src="images/media/Nutella with Fruits Pancake.jpg" alt="Drink 3" loading="lazy" />
-          <img src="images/media/Lemon Iced Tea.jpg" alt="Drink 4" loading="lazy" />
-          <img src="images/media/Watermelon Mojito.jpg" alt="Drink 5" loading="lazy" />
-          <img src="images/media/Walnut Fruit Salad.jpg" alt="Drink 6" loading="lazy" />
+          <figure class="media-card">
+            <img src="images/media/Strawberry Mojito.webp" alt="Strawberry Mojito" loading="lazy" decoding="async" />
+            <figcaption>Strawberry Mojito</figcaption>
+          </figure>
+          <figure class="media-card">
+            <img src="images/media/Walnut Brownie.webp" alt="Warm Walnut Brownie" loading="lazy" decoding="async" />
+            <figcaption>Walnut Brownie</figcaption>
+          </figure>
+          <figure class="media-card">
+            <img src="images/media/Nutella with Fruits Pancake.webp" alt="Nutella with Fruits Pancake" loading="lazy"
+              decoding="async" />
+            <figcaption>Nutella Fruit Pancakes</figcaption>
+          </figure>
+          <figure class="media-card">
+            <img src="images/media/Lemon Iced Tea.webp" alt="Lemon Iced Tea" loading="lazy" decoding="async" />
+            <figcaption>Lemon Iced Tea</figcaption>
+          </figure>
+          <figure class="media-card">
+            <img src="images/media/Watermelon Mojito.webp" alt="Watermelon Mojito" loading="lazy" decoding="async" />
+            <figcaption>Watermelon Mojito</figcaption>
+          </figure>
+          <figure class="media-card">
+            <img src="images/media/Walnut Fruit Salad.webp" alt="Walnut Fruit Salad" loading="lazy" decoding="async" />
+            <figcaption>Walnut Fruit Bowl</figcaption>
+          </figure>
         </div>
       </div>
-      <span class="scroll-hint right">&#8594;</span>
+      <button class="scroll-hint right" type="button" aria-label="Scroll drinks right">&#8594;</button>
     </div>
   </section>
 
-  <!-- ================================================ Instagram ====================================================== -->
-  <section class="instagram-section">
-    <div class="instagram-bg"></div>
-    <div class="container">
-      <h2 class="instagram-title">Moments at Books & Bricks Cafe</h2>
+  <!-- ================================================ Instagram ======================================================= -->
+  <section class="instagram-section" id="instagram">
+    <div class="section-bg instagram-bg"></div>
+    <div class="container reveal-up">
+      <h2 class="instagram-title">Moments at Books &amp; Bricks Cafe</h2>
       <p class="instagram-subtitle">Follow us on Instagram to see what’s brewing!</p>
-      <div class="instagram-feed">
-        <!-- Elfsight Instagram Feed -->
-        <script src="https://static.elfsight.com/platform/platform.js" async></script>
+      <div class="instagram-feed" id="instagram-feed-mount">
         <div class="elfsight-app-b8324334-345c-47dd-ba55-63e1e7c549c6" data-elfsight-app-lazy></div>
+        <a href="https://www.instagram.com/booksandbrickscafe?igsh=cXBlMnQxcnA5NXcz" target="_blank" rel="noopener"
+          class="insta-fallback-cta">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"
+            aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5" />
+            <circle cx="12" cy="12" r="4.5" />
+            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+          </svg>
+          <span>Explore @booksandbrickscafe on Instagram</span>
+        </a>
       </div>
     </div>
   </section>
 
-  <!-- ================================================ Contact Us ====================================================== -->
+  <!-- ================================================ Contact Us =================================================== -->
   <section class="contact-section" id="contact">
-    <div class="contact-bg"></div>
+    <div class="section-bg contact-bg"></div>
+
     <div class="contact-container">
 
-      <!-- Left: Map -->
-      <div class="contact-left">
+      <!-- Left: Map (Lazy mounted so zero initial iframe weight) -->
+      <div class="contact-left reveal-left">
         <h2>Find Us Here</h2>
-        <div class="map-container">
-          <iframe
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3305.263704120504!2d74.8082146!3d34.0627537!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38e18fbe5c77132f%3A0x27d5d02d1b3639c!2sBooks%20%26%20Bricks%20Cafe!5e0!3m2!1sen!2sin!4v1750324903343!5m2!1sen!2sin"
-            width="100%" height="100%" style="border:0;" allowfullscreen loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade">
-          </iframe>
+        <div class="map-container" id="map-mount"
+          data-map-src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3305.263704120504!2d74.8082146!3d34.0627537!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38e18fbe5c77132f%3A0x27d5d02d1b3639c!2sBooks%20%26%20Bricks%20Cafe!5e0!3m2!1sen!2sin!4v1750324903343!5m2!1sen!2sin">
+          <div class="map-placeholder">Loading Map of Gogji Bagh, Srinagar&hellip;</div>
         </div>
       </div>
 
       <!-- Right: Info -->
-      <div class="contact-right">
-        <h3>Let’s Brew a Conversation
-          <hr>
+      <div class="contact-right reveal-right">
+        <h3>
+          Let’s Brew a Conversation
+          <span class="heading-rule left"></span>
         </h3>
         <p>
           We’re more than just coffee. Come say hi, browse our shelves, or sip something sweet.
           We’re always happy to see you.
         </p>
         <div class="contact-info">
-          <p><i class="fa-solid fa-location-dot"></i> Gogji Bagh, opposite Amar Singh College</p>
+          <p class="contact-item">
+            <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+              aria-hidden="true">
+              <path d="M12 21s-7-6.2-7-12a7 7 0 1 1 14 0c0 5.8-7 12-7 12z" />
+              <circle cx="12" cy="9" r="2.5" />
+            </svg>
+            <span>Gogji Bagh, opposite Amar Singh College, Srinagar</span>
+          </p>
 
-          <p>
-            <a href="tel:+911944012175" style="color: inherit; text-decoration: none;">
-              <i class="fa-solid fa-phone"></i> +91 1944-012175
+          <p class="contact-item">
+            <a href="tel:+911944012175">
+              <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                aria-hidden="true">
+                <path
+                  d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.33 1.78.63 2.62a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.46-1.2a2 2 0 0 1 2.11-.45c.84.3 1.72.51 2.62.63A2 2 0 0 1 22 16.92z" />
+              </svg>
+              <span>+91 1944-012175</span>
             </a>
           </p>
 
-          <p>
-            <a href="mailto:booksandbrickscafe@gmail.com" style="color: inherit; text-decoration: none;">
-              <i class="fa-solid fa-envelope"></i> booksandbrickscafe@gmail.com
+          <p class="contact-item">
+            <a href="mailto:booksandbrickscafe@gmail.com">
+              <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2" />
+                <path d="m22 7-10 6L2 7" />
+              </svg>
+              <span>booksandbrickscafe@gmail.com</span>
             </a>
           </p>
 
-          <a href="https://www.instagram.com/booksandbrickscafe?igsh=cXBlMnQxcnA5NXcz" target="_blank"
-            class="contact-link">
-            <i class="fa-brands fa-instagram"></i> @booksandbrickscafe
-          </a>
+          <p class="contact-item">
+            <a href="https://www.instagram.com/booksandbrickscafe?igsh=cXBlMnQxcnA5NXcz" target="_blank" rel="noopener"
+              class="contact-link">
+              <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" />
+                <circle cx="12" cy="12" r="4.5" />
+                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+              </svg>
+              <span>@booksandbrickscafe</span>
+            </a>
+          </p>
         </div>
       </div>
 
     </div>
+
+    <footer class="site-footer">
+      <p>&copy; Books &amp; Bricks Café &bull; Est. 2015 &bull; Gogji Bagh, Srinagar</p>
+    </footer>
   </section>
 
-
-  <!-- ================================================== Scripts ======================================================= -->
-
-  <!-- Scroll hint visibility and column expansion -->
-  <script>
-    const scrollableText = document.querySelector('.scrollable-text');
-    const scrollHint = document.querySelector('.scroll-hint-inside');
-    const textCol = document.querySelector('.text-col');
-    const menuCol = document.querySelector('.menu-col');
-
-    scrollableText.addEventListener('scroll', () => {
-      scrollHint.style.opacity = scrollableText.scrollTop > 10 ? '0' : '0.9';
-    });
-
-    scrollableText.addEventListener('mouseenter', () => {
-      textCol.classList.add('expanded');
-      menuCol.classList.add('expanded');
-    });
-
-    scrollableText.addEventListener('mouseleave', () => {
-      textCol.classList.remove('expanded');
-      menuCol.classList.remove('expanded');
-    });
-  </script>
-
-  <!-- Story Section Scroll Animation -->
-  <script>
-    const observerOptions = { threshold: 0.3 };
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        const container = entry.target.querySelector('.story-container');
-        const text = container.querySelector('.story-text');
-        const image = container.querySelector('.story-image');
-
-        text.classList.toggle('animate', entry.isIntersecting);
-        image.classList.toggle('animate', entry.isIntersecting);
-      });
-    }, observerOptions);
-
-    document.querySelectorAll('.story-section').forEach(section => observer.observe(section));
-  </script>
-
-
-
-  <!-- Mobile Menu Toggle -->
-  <script>
-    const toggle = document.getElementById('menu-toggle');
-    const mobileMenu = document.getElementById('mobile-menu');
-    const mobileDropdownToggle = document.querySelector('.mobile-dropdown-toggle');
-    const mobileDropdown = document.querySelector('.mobile-dropdown');
-
-    toggle?.addEventListener('click', () => {
-      mobileMenu.classList.toggle('show');
-    });
-
-    mobileDropdownToggle?.addEventListener('click', (e) => {
-      e.preventDefault();
-      mobileDropdown.classList.toggle('active');
-    });
-  </script>
-
-  <!-- Philosophy Section Scroll Animation -->
-  <script>
-    const philosophyObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        const leftText = entry.target.querySelector('.philosophy-text');
-        const rightBox = entry.target.querySelector('.right-text-box');
-
-        leftText.classList.toggle('animate', entry.isIntersecting);
-        rightBox.classList.toggle('animate', entry.isIntersecting);
-      });
-    }, { threshold: 0.3 });
-
-    const philosophySection = document.querySelector('#philosophy-section');
-    if (philosophySection) philosophyObserver.observe(philosophySection);
-  </script>
-
-  <!-- Visit Section Scroll Animation with Typing -->
-  <script>
-    const visitObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        const heading = entry.target.querySelector('.visit-heading');
-        const textbox = entry.target.querySelector('.visit-textbox');
-        const quoteTop = entry.target.querySelector('.visit-quote-top');
-        const quoteBottom = entry.target.querySelector('.visit-quote-bottom');
-
-        if (entry.isIntersecting) {
-          heading.classList.add('animate');
-          textbox.classList.add('animate');
-          quoteTop.classList.add('animate');
-          startTypingEffect();
-        } else {
-          heading.classList.remove('animate');
-          textbox.classList.remove('animate');
-          quoteTop.classList.remove('animate');
-          quoteBottom.textContent = "";
-          quoteBottom.dataset.started = "false";
-        }
-      });
-    }, { threshold: 0.3 });
-
-    const visitSection = document.querySelector('#visit-us');
-    if (visitSection) visitObserver.observe(visitSection);
-
-    function startTypingEffect() {
-      const text = "Stay for the Soul...";
-      const target = document.getElementById("type-soul");
-      let i = 0;
-      target.textContent = "";
-      target.dataset.started = "true";
-
-      const interval = setInterval(() => {
-        target.textContent += text.charAt(i);
-        i++;
-        if (i >= text.length) clearInterval(interval);
-      }, 100);
-    }
-  </script>
-
-  <!-- Carousel Scroll Arrows -->
-  <script>
-    document.querySelectorAll('.carousel-wrapper').forEach(wrapper => {
-      const leftArrow = wrapper.querySelector('.scroll-hint.left');
-      const rightArrow = wrapper.querySelector('.scroll-hint.right');
-      const container = wrapper.querySelector('.carousel-container');
-      const scrollAmount = 300;
-
-      const updateArrowVisibility = () => {
-        const maxScrollLeft = container.scrollWidth - container.clientWidth;
-        leftArrow.style.display = container.scrollLeft > 10 ? 'block' : 'none';
-        rightArrow.style.display = container.scrollLeft < maxScrollLeft - 10 ? 'block' : 'none';
-      };
-
-      leftArrow.addEventListener('click', () => {
-        container.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
-      });
-
-      rightArrow.addEventListener('click', () => {
-        container.scrollBy({ left: scrollAmount, behavior: 'smooth' });
-      });
-
-      container.addEventListener('scroll', updateArrowVisibility);
-      window.addEventListener('load', updateArrowVisibility);
-    });
-  </script>
-
+  <!-- Main Interactive Scroll & Pour Engine -->
+  <script src="main.js?v=31" defer></script>
 </body>
 
 </html>
