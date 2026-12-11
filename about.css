@@ -149,14 +149,31 @@ html {
 /* About Cafe Section */
 .about-cafe-section {
   position: relative;
+  overflow: hidden;
+  clip-path: inset(0);
+  background-color: #24130a;
+  padding: 90px 44px 110px;
+}
+
+.about-cafe-bg {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 230px;
+  height: 100vh;
+  transform: translate3d(0, 0, 0);
   background:
     linear-gradient(180deg, rgba(36, 18, 9, 0.78), rgba(28, 14, 7, 0.85)),
     url('images/bg/about-main.webp') no-repeat center center;
   background-size: cover;
-  padding: 90px 44px 110px;
+  pointer-events: none;
+  z-index: 0;
 }
 
 .about-heading {
+  position: relative;
+  z-index: 2;
   max-width: 960px;
   margin: 0 auto 60px;
   text-align: center;
@@ -181,6 +198,8 @@ html {
 }
 
 .about-content {
+  position: relative;
+  z-index: 2;
   max-width: 1180px;
   margin: 0 auto;
   display: flex;
@@ -262,16 +281,30 @@ html {
   position: relative;
   padding: 96px 28px;
   overflow: hidden;
+  clip-path: inset(0);
   background-color: #3a2113;
 }
 
 .team-bg {
-  position: absolute;
-  inset: 0;
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 230px;
+  height: 100vh;
+  transform: translate3d(0, 0, 0);
   background: url('images/bg/bell.webp') no-repeat center center;
   background-size: cover;
   opacity: 0.45;
+  pointer-events: none;
   z-index: 0;
+}
+
+@media (max-width: 1024px) {
+  .about-cafe-bg,
+  .team-bg {
+    left: 0;
+  }
 }
 
 .team-overlay {

@@ -386,15 +386,19 @@
 
   function drawHeroFrame(progress) {
     if (!heroCtx) return;
-    const frameIdx = Math.round(progress * LAST_FRAME);
-    const img = getNearestFrame(frames, frameIdx);
-    if (!img) return;
+    const fFloat = clamp(progress, 0, 1) * LAST_FRAME;
+    const f0 = clamp(Math.floor(fFloat), 0, LAST_FRAME);
+    const f1 = clamp(Math.ceil(fFloat), 0, LAST_FRAME);
+    const blend = fFloat - f0;
+    const img0 = getNearestFrame(frames, f0);
+    const img1 = getNearestFrame(frames, f1);
+    if (!img0) return;
 
-    const iw = img.naturalWidth || defaultW;
-    const ih = img.naturalHeight || defaultH;
+    const iw = img0.naturalWidth || defaultW;
+    const ih = img0.naturalHeight || defaultH;
 
     // Edge-to-edge cover scaling + subtle 2.5% cinematic camera push-in on scroll
-    // On mobile portrait, zoom out (~72% height) while extending ceiling & espresso pool so the cup has breathing room
+    // On mobile portrait, zoom out (~72% height) while framing with chocolate brown top/bottom
     const zoom = reduceMotion ? 1 : 1 + progress * 0.025;
     const isMobilePortrait = useMobileSet && vh > vw;
     const targetCoverH = isMobilePortrait ? vh * 0.72 : vh;
@@ -405,11 +409,21 @@
     const y = (vh - drawH) * 0.5;
     lastHeroBox = { x, y, drawW, drawH };
 
+    const drawPair = () => {
+      heroCtx.drawImage(img0, x, y, drawW, drawH);
+      if (f1 !== f0 && blend > 0.02 && img1 && img1 !== img0 && !reduceMotion) {
+        heroCtx.save();
+        heroCtx.globalAlpha = blend;
+        heroCtx.drawImage(img1, x, y, drawW, drawH);
+        heroCtx.restore();
+      }
+    };
+
     if (y > 0.5) {
       // Plain chocolate brown backdrop above and below the mobile Hero frame with soft edge feathering
       heroCtx.fillStyle = '#261208';
       heroCtx.fillRect(0, 0, vw, vh);
-      heroCtx.drawImage(img, x, y, drawW, drawH);
+      drawPair();
 
       const feather = Math.min(44, drawH * 0.08);
       const topFade = heroCtx.createLinearGradient(0, y, 0, y + feather);
@@ -424,7 +438,7 @@
       heroCtx.fillStyle = botFade;
       heroCtx.fillRect(0, y + drawH - feather, vw, feather + 1);
     } else {
-      heroCtx.drawImage(img, x, y, drawW, drawH);
+      drawPair();
     }
   }
 
@@ -1088,6 +1102,7 @@
   let smoothY = targetY;
   let needsDraw = true;
   let lastT = performance.now();
+  let heroSmoothP = reduceMotion ? 0 : clamp((window.scrollY || 0) / heroScrollSpan, 0, 1);
   let lastDrawnP = -1;
   let lastHeroFloatY = '';
   let lastScrollCueOp = '';
@@ -1134,7 +1149,11 @@
       if (Math.abs(targetY - smoothY) < 0.25) smoothY = targetY;
     }
 
-    const heroP = reduceMotion ? 0 : clamp(smoothY / heroScrollSpan, 0, 1);
+    const targetHeroP = reduceMotion ? 0 : clamp(smoothY / heroScrollSpan, 0, 1);
+    const kHero = 1 - Math.pow(1 - 0.085, dt * 60);
+    heroSmoothP = reduceMotion ? 0 : lerp(heroSmoothP, targetHeroP, kHero);
+    if (Math.abs(targetHeroP - heroSmoothP) < 0.00015) heroSmoothP = targetHeroP;
+    const heroP = heroSmoothP;
     const heroOnScreen = smoothY < heroTrackH + 40;
 
     const scrolledHeader = smoothY > 40;
@@ -1144,7 +1163,7 @@
     }
 
     if (heroOnScreen) {
-      if (needsDraw || Math.abs(heroP - lastDrawnP) > 0.0005) {
+      if (needsDraw || Math.abs(heroP - lastDrawnP) > 0.0002) {
         drawHeroFrame(heroP);
         lastDrawnP = heroP;
       }
